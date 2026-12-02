@@ -1,0 +1,102 @@
+@startuml 03a_clases_presentacion
+!include estilo.iuml
+title Clases de presentación, de segundo plano y de dominio
+left to right direction
+set separator none
+skinparam dpi 192
+skinparam nodesep 14
+skinparam ranksep 46
+
+package "ui" {
+  class ListaVehiculosFragment
+  class DetalleVehiculoFragment
+  class FormVehiculoFragment
+  class FormMantenimientoFragment
+  class GastosFragment
+  class TiposFragment
+  class ListaVehiculosViewModel {
+    + estado : StateFlow<UiState>
+  }
+  class DetalleVehiculoViewModel {
+    + estado : StateFlow<UiState>
+    + filtrar(tipoId)
+    + actualizarFechaItv(epochDay)
+    + eliminarVehiculo()
+  }
+  class FormVehiculoViewModel {
+    + guardar(entrada)
+  }
+  class FormMantenimientoViewModel {
+    + guardar(km, coste, taller, notas)
+    + eliminar()
+  }
+  class GastosViewModel {
+    + seleccionarPeriodo(periodo)
+    + seleccionarVehiculo(id)
+  }
+  class TiposViewModel {
+    + eliminar(tipo)
+  }
+}
+
+package "worker" {
+  class PlanificadorRevisiones <<object>> {
+    + programarRevisionDiaria(ctx)
+    + revisarAhora(ctx)
+  }
+  class RevisionVencimientosWorker <<CoroutineWorker>> {
+    + doWork() : Result
+  }
+}
+
+package "data.repository" {
+  class GastosRepository
+  class TipoMantenimientoRepository
+  class VehiculoRepository
+  class MantenimientoRepository
+  class RecordatorioRepository
+}
+
+package "domain" {
+  class CalculadoraMantenimiento <<object>> {
+    + UMBRAL_KM = 1000
+    + UMBRAL_DIAS = 30
+    + calcularProximo(...)
+    + calcular(...)
+    + evaluar(...)
+    + evaluarItv(fechaItv, hoy)
+    + estadoGeneral(evaluaciones)
+  }
+  enum EstadoMantenimiento {
+    SIN_REFERENCIA
+    AL_DIA
+    PROXIMO
+    VENCIDO
+  }
+  class "Validadores\n(Vehiculo, Mantenimiento,\nKilometros, Tipo)" as Validadores <<object>>
+  class EvaluadorAvisos <<object>> {
+    + decidir(estado, nivelAvisado)
+  }
+}
+
+GastosFragment --> GastosViewModel
+TiposFragment --> TiposViewModel
+ListaVehiculosFragment --> ListaVehiculosViewModel
+DetalleVehiculoFragment --> DetalleVehiculoViewModel
+FormMantenimientoFragment --> FormMantenimientoViewModel
+FormVehiculoFragment --> FormVehiculoViewModel
+PlanificadorRevisiones ..> RevisionVencimientosWorker : programa
+
+GastosViewModel --> GastosRepository
+TiposViewModel --> TipoMantenimientoRepository
+ListaVehiculosViewModel --> VehiculoRepository
+DetalleVehiculoViewModel --> VehiculoRepository
+DetalleVehiculoViewModel --> MantenimientoRepository
+DetalleVehiculoViewModel ..> CalculadoraMantenimiento
+FormMantenimientoViewModel --> MantenimientoRepository
+FormMantenimientoViewModel --> Validadores
+FormVehiculoViewModel --> Validadores
+RevisionVencimientosWorker --> RecordatorioRepository
+RevisionVencimientosWorker ..> EvaluadorAvisos
+CalculadoraMantenimiento ..> EstadoMantenimiento
+@enduml

@@ -1,0 +1,104 @@
+@startuml 03b_clases_datos
+!include estilo.iuml
+title Clases de la capa de datos
+top to bottom direction
+set separator none
+skinparam dpi 192
+skinparam nodesep 18
+skinparam ranksep 30
+
+package "data.repository" {
+  class TipoMantenimientoRepository {
+    + guardar(t)
+    + eliminar(t)
+  }
+  class MantenimientoRepository {
+    + guardar(m, nuevaFechaItv)
+    + eliminar(m)
+    + limitesKm(...)
+  }
+  class VehiculoRepository {
+    + guardar(v)
+    + actualizarKm(id, km)
+    + eliminar(v)
+  }
+  class RecordatorioRepository {
+    + recalcularVehiculo(id)
+    + recalcularTodos()
+  }
+  class GastosRepository {
+    + observarTotal(periodo, vehiculoId)
+    + observarSerie(periodo, vehiculoId)
+  }
+}
+
+package "domain" {
+  class CalculadoraMantenimiento <<object>>
+}
+
+package "data.db" {
+  class AppDatabase <<RoomDatabase>> {
+    + CallbackInicial
+  }
+}
+
+package "data.dao" {
+  interface MantenimientoDao <<@Dao>>
+  interface VehiculoDao <<@Dao>>
+  interface TipoMantenimientoDao <<@Dao>>
+  interface RecordatorioDao <<@Dao>>
+}
+
+package "data.entity" {
+  class Vehiculo <<@Entity>> {
+    id : Long
+    marca, modelo, matricula : String
+    anio : Int
+    combustible : String
+    kmActuales : Int
+    fechaItv : Long
+  }
+  class TipoMantenimiento <<@Entity>> {
+    id : Long
+    nombre : String
+    intervaloKm : Int?
+    intervaloMeses : Int?
+    codigo : String?
+  }
+  class Mantenimiento <<@Entity>> {
+    id, vehiculoId, tipoId : Long
+    fecha : Long
+    km : Int
+    coste : Double
+    taller, notas : String?
+  }
+  class Recordatorio <<@Entity>> {
+    id, vehiculoId, tipoId : Long
+    fechaLimite : Long?
+    kmLimite : Int?
+    avisado : Int
+  }
+}
+
+TipoMantenimientoRepository --> RecordatorioRepository
+MantenimientoRepository --> RecordatorioRepository
+VehiculoRepository --> RecordatorioRepository
+RecordatorioRepository ..> CalculadoraMantenimiento
+
+VehiculoRepository --> AppDatabase
+RecordatorioRepository --> AppDatabase
+GastosRepository --> AppDatabase
+AppDatabase *-- MantenimientoDao
+AppDatabase *-- VehiculoDao
+AppDatabase *-- TipoMantenimientoDao
+AppDatabase *-- RecordatorioDao
+
+VehiculoDao ..> Vehiculo
+TipoMantenimientoDao ..> TipoMantenimiento
+MantenimientoDao ...> Mantenimiento
+RecordatorioDao ...> Recordatorio
+Vehiculo "1" -- "0..*" Mantenimiento
+TipoMantenimiento "1" -- "0..*" Mantenimiento
+Vehiculo "1" -- "0..*" Recordatorio
+TipoMantenimiento "1" -- "0..*" Recordatorio
+@enduml

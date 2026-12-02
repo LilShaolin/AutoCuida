@@ -12,9 +12,8 @@ Referencias citadas en el trabajo escrito de AutoCuida. Las fuentes web se consu
 - Android Developers. (s. f.-g). *Save data in a local database using Room*. Recuperado el 12 de noviembre de 2026, de https://developer.android.com/training/data-storage/room
 - ANFAC. (2026, 26 de febrero). *La edad media de los turismos en España sigue envejeciendo hasta los 14,6 años de antigüedad*. https://anfac.com/la-edad-media-de-los-turismos-en-espana-sigue-envejeciendo-hasta-los-146-anos-de-antiguedad/
 - Anthropic. (2026). *Claude Code* [Asistente de programación basado en inteligencia artificial]. https://claude.com/claude-code
-- Dirección General de Tráfico. (2022, 26 de octubre). *El 56% de los conductores sancionados no llevaba la ITV en vigor* [Nota de prensa]. https://www.dgt.es/comunicacion/notas-de-prensa/el-56-de-los-conductores-sancionados-no-llevaba-la-itv-en-vigor
 - Dirección General de Tráfico. (s. f.). *Anuario estadístico general 2025*. Recuperado el 12 de noviembre de 2026, de https://www.dgt.es/export/sites/web-DGT/.galleries/downloads/dgt-en-cifras/publicaciones/Anuario_Estadistico_General/Anuario-General-2025.pdf
-- Gamma, E., Helm, R., Johnson, R. y Vlissides, J. (1994). *Design patterns: Elements of reusable object-oriented software*. Addison-Wesley.
+- Dirección General de Tráfico. (2022, 26 de octubre). *El 56% de los conductores sancionados no llevaba la ITV en vigor* [Nota de prensa]. https://www.dgt.es/comunicacion/notas-de-prensa/el-56-de-los-conductores-sancionados-no-llevaba-la-itv-en-vigor
 - Google. (s. f.). *Material Design 3*. Recuperado el 12 de noviembre de 2026, de https://m3.material.io/
 - Jahoda, P. (s. f.). *MPAndroidChart* [Software]. GitHub. Recuperado el 12 de noviembre de 2026, de https://github.com/PhilJay/MPAndroidChart
 - JetBrains. (s. f.-a). *Coroutines*. Kotlin Documentation. Recuperado el 12 de noviembre de 2026, de https://kotlinlang.org/docs/coroutines-overview.html
